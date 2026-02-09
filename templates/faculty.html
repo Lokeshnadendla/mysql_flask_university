@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty</title>
+    <style>
+        body { font-family: Arial; background:#f4f6f9; }
+        .navbar { background:#2c3e50; padding:15px; text-align:center; }
+        .navbar a { color:white; margin:0 20px; text-decoration:none; }
+        table {
+            width:90%; margin:30px auto;
+            border-collapse:collapse; background:white;
+        }
+        th, td {
+            padding:12px; border:1px solid #ddd; text-align:center;
+        }
+        th { background:#1abc9c; color:white; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/students-page">Students</a>
+    <a href="/faculty-page">Faculty</a>
+    <a href="/courses-page">Courses</a>
+</div>
+
+<h2 style="text-align:center;">Faculty Details</h2>
+
+<table>
+    <tr>
+        <th>Faculty ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Designation</th>
+        <th>Email</th>
+    </tr>
+
+    {% for f in faculty %}
+    <tr>
+        <td>{{ f.faculty_id }}</td>
+        <td>{{ f.faculty_name }}</td>
+        <td>{{ f.department }}</td>
+        <td>{{ f.designation }}</td>
+        <td>{{ f.email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
